@@ -1,6 +1,7 @@
 package com.nisovin.magicspells.util.recipes.types;
 
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.Recipe;
@@ -9,11 +10,12 @@ import org.bukkit.inventory.RecipeChoice;
 import org.bukkit.inventory.SmithingTransformRecipe;
 import org.bukkit.configuration.ConfigurationSection;
 
-public class SmithingRecipeFactory extends CraftingRecipeFactory {
+@NullMarked
+public class SmithingRecipeFactory extends RecipeFactory {
 
 	@Override
 	@Nullable
-	protected Recipe createCrafting(ConfigurationSection config, NamespacedKey key, ItemStack result) {
+	protected Recipe createRecipe(ConfigurationSection config, NamespacedKey key, ItemStack result) {
 		RecipeChoice template = resolveRecipeChoice(config, "template");
 		RecipeChoice base = resolveRecipeChoice(config, "base");
 		RecipeChoice addition = resolveRecipeChoice(config, "addition");
